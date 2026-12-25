@@ -1,0 +1,100 @@
+---
+interface Props {
+  milestones: { date: string; label: string }[];
+}
+
+const { milestones } = Astro.props;
+---
+
+<ol class="mt-4 mb-4 flex text-[15px]" aria-label="Milestones">
+  {milestones.map(({ date, label }) => (
+    <li>
+      <time class="font-mono text-[13px] text-faint">{date}</time>
+      <span class="font-medium">{label}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  /*
+    Dots and lines are borders, so they also print when the browser leaves out backgrounds.
+    Nothing is positioned: that would move this text to the end of the page when it is copied from the PDF.
+  */
+  li {
+    display: grid;
+    align-items: center;
+  }
+
+  li::before {
+    content: "";
+    grid-area: dot;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--faint);
+    border-radius: 9999px;
+  }
+
+  li:last-child::before {
+    border: 6px solid var(--accent);
+  }
+
+  li:not(:last-child)::after {
+    content: "";
+    grid-area: line;
+  }
+
+  time {
+    grid-area: date;
+  }
+
+  span {
+    grid-area: label;
+  }
+
+  /* On paper the steps always run from left to right, also when printed from a phone. */
+  @media print, (min-width: 40rem) {
+    li {
+      grid-template: "dot line" "date date" "label label" / 12px 1fr;
+      row-gap: 2px;
+    }
+
+    li:not(:last-child) {
+      flex: 1;
+    }
+
+    li:not(:last-child)::after {
+      margin-inline: 6px;
+      border-top: 1px solid var(--line);
+    }
+
+    time {
+      margin-top: 6px;
+    }
+
+    li:not(:last-child) span {
+      padding-right: 1.25rem;
+    }
+  }
+
+  @media screen and (max-width: 39.99rem) {
+    ol {
+      flex-direction: column;
+    }
+
+    li {
+      grid-template: "dot date" "line label" / 12px 1fr;
+      column-gap: 1rem;
+    }
+
+    li:not(:last-child)::after {
+      align-self: stretch;
+      justify-self: center;
+      margin-block: 2px;
+      border-left: 1px solid var(--line);
+    }
+
+    li:not(:last-child) span {
+      padding-bottom: 0.75rem;
+    }
+  }
+</style>

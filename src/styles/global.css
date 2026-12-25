@@ -176,6 +176,35 @@ section:target .section-num {
   }
 }
 
+/* The empty margin boxes replace the date, title and URL that browsers print by default. */
+@page {
+  margin: 14mm 10mm;
+
+  @top-left {
+    content: "";
+  }
+
+  @top-center {
+    content: "";
+  }
+
+  @top-right {
+    content: "";
+  }
+
+  @bottom-left {
+    content: "";
+  }
+
+  @bottom-center {
+    content: "";
+  }
+
+  @bottom-right {
+    content: "";
+  }
+}
+
 @media print {
   :root,
   .dark {
